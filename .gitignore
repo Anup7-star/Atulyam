@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Private encrypted ID proof uploads
+data/
+**/private-id-proofs/
+
+# Maven / Java
+backend/target/
+*.class
+*.jar
+*.war
+*.log
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

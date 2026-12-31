@@ -1,0 +1,62 @@
+# Render Blueprint for Atulyam PG Management Website
+# Replace placeholder env values inside the Render Dashboard after importing this repo.
+services:
+  - type: web
+    name: atulyam-backend
+    runtime: docker
+    rootDir: backend
+    plan: starter
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        value: pgdb
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: OWNER_EMAIL
+        value: anups241207@gmail.com
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: ID_STORAGE_DIR
+        value: /data/private-id-proofs
+      - key: ID_STORAGE_ENCRYPTION_KEY
+        generateValue: false
+        sync: false
+      - key: MAIL_HOST
+        sync: false
+      - key: MAIL_PORT
+        value: "587"
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_SMTP_AUTH
+        value: "true"
+      - key: MAIL_SMTP_STARTTLS
+        value: "true"
+      - key: SPRING_PROFILES_ACTIVE
+        value: default
+    disk:
+      name: atulyam-private-uploads
+      mountPath: /data
+      sizeGB: 2
+
+  - type: web
+    name: atulyam-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

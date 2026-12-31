@@ -1,0 +1,17 @@
+# Activate with: SPRING_PROFILES_ACTIVE=ai-gemini
+# Uses Google Gemini AI Studio FREE tier (set GEMINI_API_KEY in .env)
+spring:
+  ai:
+    model:
+      chat: google-genai
+      embedding: none
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          options:
+            model: ${GEMINI_MODEL:gemini-2.5-flash}
+
+app:
+  ai:
+    provider: gemini
