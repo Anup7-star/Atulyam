@@ -10,11 +10,15 @@ export default function LocationPage() {
     apiFetch('/api/public/pg-info').then(setPgInfo).catch(() => setPgInfo(null));
   }, []);
 
-  const address = pgInfo?.address || 'Behind Indian Express, West Hill, Kozhikode, Kerala 673005';
+  const address =
+    pgInfo?.address ||
+    'Atulyam Houses (Maithry Residents Association, House No. 139), Behind Indian Express Office, Westhill (P.O), Calicut 5';
   const mapEmbedUrl =
     pgInfo?.mapEmbedUrl ||
-    'https://www.openstreetmap.org/export/embed.html?bbox=75.753%2C11.285%2C75.769%2C11.298&layer=mapnik&marker=11.2916%2C75.7609';
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+    'https://www.openstreetmap.org/export/embed.html?bbox=75.766207%2C11.282919%2C75.776207%2C11.290919&layer=mapnik&marker=11.286919%2C75.771207';
+  const googleMapsUrl =
+    pgInfo?.mapUrl ||
+    'https://www.google.com/maps/search/?api=1&query=11.286919,75.771207';
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">

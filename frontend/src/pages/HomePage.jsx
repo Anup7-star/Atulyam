@@ -4,7 +4,6 @@ import {
   ArrowRight,
   BedDouble,
   BookOpenCheck,
-  CheckCircle2,
   ClipboardList,
   MapPin,
   Phone,
@@ -64,7 +63,7 @@ export default function HomePage() {
               PG for <span className="text-brand-500">Working Men</span>
             </h1>
             <p className="mt-4 max-w-2xl text-sm text-ink-500 sm:text-base leading-relaxed">
-              Single Room For working Men Behind Indian Express in Westhill
+              Perfect choice of independent room with attached toilet for single working men in and around Westhill Kozhikode
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -119,25 +118,20 @@ export default function HomePage() {
             <Link
               key={to}
               to={to}
-              className="group flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-brand-500 hover:shadow-card"
+              className="group btn-motion flex flex-col justify-between rounded-2xl border border-neutral-200 bg-white p-5 hover:-translate-y-1 hover:border-brand-500 hover:shadow-card"
             >
               <div>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-500 transition group-hover:bg-brand-500 group-hover:text-white">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-500 transition-all duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-brand-500 group-hover:text-white group-hover:shadow-md">
                   <Icon className="h-5 w-5" />
                 </span>
                 <h2 className="mt-4 text-base font-bold text-ink-900">{title}</h2>
               </div>
               <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-600">
                 Open page{' '}
-                <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </span>
             </Link>
           ))}
-        </div>
-
-        <div className="mt-9 flex items-center justify-center gap-2 text-xs text-ink-500">
-          <CheckCircle2 className="h-4 w-4 text-brand-500" />
-          <span>Owner-approved access control · AES-256 encrypted ID storage · QR rent confirmation</span>
         </div>
       </div>
     </div>

@@ -92,11 +92,11 @@ export default function RoomsPage() {
                 </span>
                 <button
                   onClick={(e) => toggleSave(e, room.id)}
-                  className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-sm transition hover:scale-110"
+                  className="btn-motion absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/25 text-white backdrop-blur-sm hover:scale-110 hover:bg-black/40 active:scale-75"
                   title="Save room"
                 >
                   <Heart
-                    className={`h-4 w-4 ${saved[room.id] ? 'fill-brand-500 text-brand-500' : 'text-white'}`}
+                    className={`h-4 w-4 transition-transform ${saved[room.id] ? 'fill-brand-500 text-brand-500 motion-pop' : 'text-white'}`}
                   />
                 </button>
               </div>

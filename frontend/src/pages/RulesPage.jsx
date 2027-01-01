@@ -21,9 +21,6 @@ export default function RulesPage() {
       <div className="mt-4">
         <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">Community Guidelines</p>
         <h1 className="mt-1 text-3xl font-extrabold text-ink-900">House Rules &amp; Terms</h1>
-        <p className="mt-1 text-sm text-ink-500">
-          Clear expectations for a peaceful, respectful living experience.
-        </p>
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-12">

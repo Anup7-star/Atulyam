@@ -58,10 +58,7 @@ export default function LoginPage() {
           <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
             <ShieldCheck className="h-6 w-6" />
           </span>
-          <h2 className="mt-4 text-xl font-extrabold text-ink-900">Owner / Admin Login</h2>
-          <p className="mt-2 text-sm text-ink-500 leading-relaxed">
-            Restricted strictly to the single verified PG owner Gmail account configured on the server.
-          </p>
+          <h2 className="mt-4 text-xl font-extrabold text-ink-900">Admin Login</h2>
 
           <a
             href="/oauth2/authorization/google"

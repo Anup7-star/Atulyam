@@ -11,6 +11,7 @@ public record PgProperties(
         String ownerEmail,
         String address,
         String phone,
+        String mapUrl,
         String mapEmbedUrl,
         List<String> joiningSteps,
         List<String> rules

@@ -86,9 +86,10 @@ app:
     name: Atulyam Paying Guest
     owner-name: ${OWNER_NAME:Atulyam PG Owner}
     owner-email: ${OWNER_EMAIL:anups241207@gmail.com}
-    address: "Behind Indian Express, West Hill, Kozhikode, Kerala 673005"
+    address: "Atulyam Houses (Maithry Residents Association, House No. 139), Behind Indian Express Office, Westhill (P.O), Calicut 5"
     phone: "+91 98765 43210"
-    map-embed-url: "https://www.openstreetmap.org/export/embed.html?bbox=75.753%2C11.285%2C75.769%2C11.298&layer=mapnik&marker=11.2916%2C75.7609"
+    map-url: "https://www.google.com/maps/search/?api=1&query=11.286919,75.771207"
+    map-embed-url: "https://www.openstreetmap.org/export/embed.html?bbox=75.766207%2C11.282919%2C75.776207%2C11.290919&layer=mapnik&marker=11.286919%2C75.771207"
     joining-steps:
       - "Browse available single-bed rooms and monthly pricing on the Rooms page."
       - "Reach out via the Contact page to confirm availability and details with the owner."

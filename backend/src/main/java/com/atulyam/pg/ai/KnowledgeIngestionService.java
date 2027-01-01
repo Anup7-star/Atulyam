@@ -1,3 +1,4 @@
+
 package com.atulyam.pg.ai;
 
 import com.atulyam.pg.common.PgProperties;
@@ -47,8 +48,7 @@ public class KnowledgeIngestionService {
                     r.getAvailableBeds(),
                     r.getAvailableBeds() > 0 ? "Available now" : "Currently full",
                     r.getDescription() == null ? "" : r.getDescription(),
-                    String.join(", ", r.getAmenities())
-            );
+                    String.join(", ", r.getAmenities()));
             docs.add(new Document(text, Map.of("source", "room_type", "entity_id", String.valueOf(r.getId()))));
         }
 
@@ -56,20 +56,15 @@ public class KnowledgeIngestionService {
                 "PG Name: " + pgProperties.name() + "\nAddress: " + pgProperties.address()
                         + "\nContact Phone: " + pgProperties.phone()
                         + "\nJoining Procedure:\n- " + String.join("\n- ", pgProperties.joiningSteps()),
-                Map.of("source", "joining_procedure")
-        ));
+                Map.of("source", "joining_procedure")));
 
         docs.add(new Document(
                 "House Rules:\n- " + String.join("\n- ", pgProperties.rules()),
-                Map.of("source", "rules")
-        ));
+                Map.of("source", "rules")));
 
-        termsVersionRepository.findFirstByCurrentTrue().ifPresent(tv ->
-                docs.add(new Document(
-                        "Terms & Conditions (" + tv.getVersion() + "): " + tv.getTitle() + "\n" + tv.getBodyMarkdown(),
-                        Map.of("source", "terms", "version", tv.getVersion())
-                ))
-        );
+        termsVersionRepository.findFirstByCurrentTrue().ifPresent(tv -> docs.add(new Document(
+                "Terms & Conditions (" + tv.getVersion() + "): " + tv.getTitle() + "\n" + tv.getBodyMarkdown(),
+                Map.of("source", "terms", "version", tv.getVersion()))));
 
         return docs;
     }
@@ -100,13 +95,13 @@ public class KnowledgeIngestionService {
         if (vectorStore != null) {
             try {
                 List<Document> hits = vectorStore.similaritySearch(
-                        SearchRequest.builder().query(query).topK(topK).build()
-                );
+                        SearchRequest.builder().query(query).topK(topK).build());
                 if (hits != null && !hits.isEmpty()) {
                     return hits.stream().map(Document::getText).reduce((a, b) -> a + "\n---\n" + b).orElse("");
                 }
             } catch (Exception ex) {
-                log.debug("pgvector similaritySearch unavailable, falling back to live DB context: {}", ex.getMessage());
+                log.debug("pgvector similaritySearch unavailable, falling back to live DB context: {}",
+                        ex.getMessage());
             }
         }
         return buildPublicDocuments().stream()

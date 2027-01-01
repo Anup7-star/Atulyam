@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client/dist/sockjs';
-import { Send, Sparkles, Wifi, WifiOff } from 'lucide-react';
+import { Send, Sparkles } from 'lucide-react';
 import { apiFetch } from '../api/client';
 
 export default function ChatPanel({
@@ -90,17 +90,6 @@ export default function ChatPanel({
       <div className="flex items-center justify-between border-b border-neutral-200 bg-neutral-50 px-4 py-3">
         <div>
           <p className="text-sm font-bold text-ink-900">{title}</p>
-          <p className="flex items-center gap-1 text-[11px] font-medium text-ink-500">
-            {connected ? (
-              <>
-                <Wifi className="h-3 w-3 text-emerald-600" /> Live WebSocket connected
-              </>
-            ) : (
-              <>
-                <WifiOff className="h-3 w-3 text-amber-600" /> REST fallback mode
-              </>
-            )}
-          </p>
         </div>
         {enableAiSuggestions && (
           <button

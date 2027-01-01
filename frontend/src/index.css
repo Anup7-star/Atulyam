@@ -16,14 +16,175 @@
   @apply bg-white border border-neutral-200 rounded-2xl shadow-sm;
 }
 
+/* ===== Tactile Button Motion System ===== */
+
+@keyframes btn-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes motion-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ai-pulse-ring {
+  0%, 100% {
+    box-shadow: 0 10px 25px -5px rgba(227, 28, 95, 0.35), 0 0 0 0 rgba(255, 56, 92, 0.35);
+  }
+  50% {
+    box-shadow: 0 14px 28px -5px rgba(227, 28, 95, 0.45), 0 0 0 8px rgba(255, 56, 92, 0);
+  }
+}
+
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-95 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] px-5 py-2.5 text-sm font-semibold text-white shadow-sm disabled:opacity-50 disabled:cursor-not-allowed;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              filter 180ms ease;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(227, 28, 95, 0.55);
+  filter: brightness(1.03);
+}
+
+.btn-primary:hover:not(:disabled)::after {
+  animation: btn-shimmer 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+  box-shadow: 0 3px 10px -4px rgba(227, 28, 95, 0.45);
+  transition-duration: 90ms;
+}
+
+.btn-primary > svg {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover:not(:disabled) > svg {
+  transform: translateX(3px);
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-neutral-50 disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 disabled:opacity-50 disabled:cursor-not-allowed;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms ease,
+              background-color 180ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #222222;
+  background-color: #fafafa;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.22);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.14);
+  transition-duration: 90ms;
+}
+
+.btn-secondary > svg {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-secondary:hover:not(:disabled) > svg {
+  transform: scale(1.12);
+}
+
+/* Crisp press + hover lift for pill/icon buttons */
+.btn-motion {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms ease,
+              color 180ms ease,
+              border-color 180ms ease;
+}
+
+.btn-motion:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-motion:active:not(:disabled) {
+  transform: translateY(0) scale(0.95);
+  transition-duration: 90ms;
+}
+
+.motion-pop {
+  animation: motion-pop 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ai-fab {
+  animation: ai-pulse-ring 2.8s ease-in-out infinite;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 200ms ease,
+              box-shadow 240ms ease;
+}
+
+.ai-fab:hover {
+  transform: translateY(-3px) scale(1.03);
+  animation-play-state: paused;
+  box-shadow: 0 14px 30px -6px rgba(227, 28, 95, 0.55);
+}
+
+.ai-fab:active {
+  transform: translateY(0) scale(0.95);
+  transition-duration: 90ms;
+}
+
+.ai-fab > svg {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ai-fab:hover > svg {
+  transform: rotate(18deg) scale(1.15);
 }
 
 .input-field {
-  @apply w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-neutral-400 focus:border-ink-900 focus:outline-none focus:ring-1 focus:ring-ink-900;
+  @apply w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-neutral-400 transition focus:border-ink-900 focus:outline-none focus:ring-1 focus:ring-ink-900;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-motion,
+  .ai-fab,
+  .motion-pop {
+    animation: none !important;
+    transition: none !important;
+  }
+  .btn-primary::after {
+    display: none;
+  }
 }

@@ -54,9 +54,6 @@ export default function ContactPage() {
 
       <div className="mt-4">
         <h1 className="text-3xl font-extrabold tracking-tight text-ink-900">Contact</h1>
-        <p className="mt-1 text-sm text-ink-500">
-          Reach out directly to the PG owner for room availability or enquiries.
-        </p>
       </div>
 
       <div className="mt-8 card-surface divide-y divide-neutral-200 overflow-hidden">

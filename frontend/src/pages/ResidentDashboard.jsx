@@ -285,9 +285,6 @@ export default function ResidentDashboard() {
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
           <div className="card-surface p-6 lg:col-span-5">
             <h2 className="text-lg font-extrabold text-ink-900">Upload ID Proof</h2>
-            <p className="mt-1 text-xs text-ink-500">
-              Files are encrypted with AES-256-GCM in private storage. Only the PG owner can inspect them. Aadhaar numbers are automatically masked.
-            </p>
             <form onSubmit={handleUploadId} className="mt-5 space-y-4">
               <div>
                 <label className="mb-1 block text-xs font-semibold text-ink-700">Document Type</label>
@@ -364,9 +361,6 @@ export default function ResidentDashboard() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="text-lg font-extrabold text-ink-900">Rent Bills & QR Code Payment</h2>
-                <p className="mt-1 text-xs text-ink-500">
-                  Scan the PG UPI QR code, click <strong>&quot;I Have Scanned &amp; Paid&quot;</strong>, and status becomes <strong>Payment Confirming</strong> until the owner confirms receipt in the Admin Portal.
-                </p>
               </div>
               {qrInfo && (
                 <div className="rounded-xl bg-neutral-50 border border-neutral-200 px-3 py-2 text-xs">
@@ -525,9 +519,6 @@ export default function ResidentDashboard() {
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
           <div className="card-surface p-6 lg:col-span-5">
             <h2 className="text-lg font-extrabold text-ink-900">Raise a Complaint</h2>
-            <p className="mt-1 text-xs text-ink-500">
-              Our AI classifier automatically tags category & urgency so urgent issues reach the owner faster.
-            </p>
             <form onSubmit={handleComplaint} className="mt-5 space-y-4">
               <div>
                 <label className="mb-1 block text-xs font-semibold text-ink-700">Issue Title</label>

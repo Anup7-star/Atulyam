@@ -25,8 +25,7 @@ export default function JoiningStepsPage() {
       </Link>
 
       <div className="mt-4">
-        <p className="text-xs font-bold uppercase tracking-wider text-brand-600">Simple Onboarding</p>
-        <h1 className="mt-1 text-3xl font-extrabold text-ink-900">Procedure of Joining</h1>
+        <h1 className="text-3xl font-extrabold text-ink-900">Procedure of Joining</h1>
         <p className="mt-1 text-sm text-ink-500">
           Follow these steps to reserve one of our 5 private single-bed rooms.
         </p>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { apiFetch } from '../api/client';
 
 export default function SignupPage() {
@@ -55,9 +55,6 @@ export default function SignupPage() {
     <div className="mx-auto max-w-md px-4 py-14">
       <div className="card-surface p-7 sm:p-8">
         <h1 className="text-2xl font-extrabold text-ink-900">Customer Signup</h1>
-        <p className="mt-1.5 text-sm text-ink-500">
-          Your account starts as <span className="font-semibold text-amber-700">PENDING</span> until approved by the PG owner.
-        </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
@@ -113,11 +110,6 @@ export default function SignupPage() {
             {loading ? 'Submitting...' : 'Create Account'}
           </button>
         </form>
-
-        <div className="mt-5 flex items-center gap-2 rounded-xl bg-neutral-50 p-3 text-[11px] text-ink-500">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-          <span>Access control is enforced server-side: unapproved users cannot access any resident API.</span>
-        </div>
 
         <p className="mt-4 text-center text-xs text-ink-500">
           Already approved?{' '}

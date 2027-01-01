@@ -67,7 +67,7 @@ export default function AiChatWidget() {
       {!open ? (
         <button
           onClick={() => setOpen(true)}
-          className="flex items-center gap-2 rounded-full bg-ink-900 px-4 py-3 text-sm font-semibold text-white shadow-xl transition hover:bg-brand-600"
+          className="ai-fab flex items-center gap-2 rounded-full bg-ink-900 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-600"
         >
           <Sparkles className="h-4 w-4 text-brand-200" />
           <span>Ask PG Assistant</span>
